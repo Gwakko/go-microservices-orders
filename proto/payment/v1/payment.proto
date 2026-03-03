@@ -1,0 +1,28 @@
+syntax = "proto3";
+package payment.v1;
+option go_package = "github.com/gwakko/go-microservices-orders/proto/payment/v1;paymentpb";
+
+service PaymentService {
+  rpc GetPayment(GetPaymentRequest) returns (PaymentResponse);
+  rpc GetPaymentByOrder(GetPaymentByOrderRequest) returns (PaymentResponse);
+}
+
+message GetPaymentRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentByOrderRequest {
+  string order_id = 1;
+}
+
+message PaymentResponse {
+  string id = 1;
+  string order_id = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+  string status = 5;
+  string gateway_ref = 6;
+  string error_message = 7;
+  string created_at = 8;
+  string updated_at = 9;
+}

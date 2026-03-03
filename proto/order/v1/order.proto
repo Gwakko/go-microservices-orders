@@ -1,0 +1,62 @@
+syntax = "proto3";
+package order.v1;
+option go_package = "github.com/gwakko/go-microservices-orders/proto/order/v1;orderpb";
+
+import "proto/common/v1/pagination.proto";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (OrderResponse);
+  rpc ListUserOrders(ListUserOrdersRequest) returns (ListUserOrdersResponse);
+  rpc ConfirmOrder(ConfirmOrderRequest) returns (OrderResponse);
+  rpc CancelOrder(CancelOrderRequest) returns (OrderResponse);
+}
+
+message OrderItem {
+  string product_id = 1;
+  string name = 2;
+  int32 quantity = 3;
+  int64 price_cents = 4;
+}
+
+message CreateOrderRequest {
+  string user_id = 1;
+  repeated OrderItem items = 2;
+  string idempotency_key = 3;
+}
+
+message CreateOrderResponse {
+  OrderResponse order = 1;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message ListUserOrdersRequest {
+  string user_id = 1;
+  common.v1.PaginationRequest pagination = 2;
+}
+
+message ListUserOrdersResponse {
+  repeated OrderResponse orders = 1;
+  common.v1.PaginationResponse pagination = 2;
+}
+
+message ConfirmOrderRequest {
+  string order_id = 1;
+}
+
+message CancelOrderRequest {
+  string order_id = 1;
+}
+
+message OrderResponse {
+  string id = 1;
+  string user_id = 2;
+  string status = 3;
+  int64 total_cents = 4;
+  repeated OrderItem items = 5;
+  string created_at = 6;
+  string updated_at = 7;
+}

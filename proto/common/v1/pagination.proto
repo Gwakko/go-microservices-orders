@@ -1,0 +1,15 @@
+syntax = "proto3";
+package common.v1;
+option go_package = "github.com/gwakko/go-microservices-orders/proto/common/v1;commonpb";
+
+message PaginationRequest {
+  int32 offset = 1;
+  int32 limit = 2;
+}
+
+message PaginationResponse {
+  int64 total = 1;
+  int32 offset = 2;
+  int32 limit = 3;
+  bool has_more = 4;
+}

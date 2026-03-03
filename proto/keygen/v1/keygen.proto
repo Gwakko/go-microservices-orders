@@ -1,0 +1,25 @@
+syntax = "proto3";
+package keygen.v1;
+option go_package = "github.com/gwakko/go-microservices-orders/proto/keygen/v1;keygenpb";
+
+service KeyGenService {
+  rpc GenerateID(GenerateIDRequest) returns (GenerateIDResponse);
+  rpc GenerateBatch(GenerateBatchRequest) returns (GenerateBatchResponse);
+}
+
+message GenerateIDRequest {
+  string prefix = 1;
+}
+
+message GenerateIDResponse {
+  string id = 1;
+}
+
+message GenerateBatchRequest {
+  string prefix = 1;
+  int32 count = 2;
+}
+
+message GenerateBatchResponse {
+  repeated string ids = 1;
+}
